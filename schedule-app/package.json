@@ -1,0 +1,31 @@
+{
+  "name": "schedule-manager",
+  "productName": "ScheduleManager",
+  "version": "1.0.0",
+  "description": "Offline weekly schedule manager",
+  "author": "Schedule Manager",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win nsis --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "^45.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "com.local.schedulemanager",
+    "productName": "ScheduleManager",
+    "directories": { "output": "dist" },
+    "files": ["main.js", "preload.js", "renderer/**/*"],
+    "win": { "target": "nsis" },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "deleteAppDataOnUninstall": false,
+      "createDesktopShortcut": true,
+      "shortcutName": "جدول المواعيد"
+    }
+  }
+}
