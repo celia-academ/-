@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1f3864">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-192.png">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+  <title>جدول المواعيد</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>جدول المواعيد</h1>
+    <input id="search" type="search" placeholder="ابحث عن اسم أو ملاحظة">
+    <span id="count"></span>
+    <nav>
+      <button id="export">تصدير JSON</button>
+      <button id="import">استيراد JSON</button>
+      <button id="folder">تغيير مجلد البيانات</button>
+      <button id="print">طباعة / PDF</button>
+      <button id="pdf" hidden>حفظ PDF</button>
+    </nav>
+  </header>
+
+  <div id="legend"></div>
+  <p id="message" role="status"></p>
+  <table id="table"></table>
+
+  <dialog id="cellDialog">
+    <form method="dialog">
+      <h2 id="cellTitle"></h2>
+      <label>النص <input id="text" autofocus></label>
+      <label>الحالة <select id="status"></select></label>
+      <label>ملاحظة <textarea id="note" rows="3"></textarea></label>
+      <menu><button value="save">حفظ</button><button value="" formnovalidate>إلغاء</button></menu>
+    </form>
+  </dialog>
+
+  <dialog id="rowDialog">
+    <form method="dialog">
+      <h2>تعديل الصف الزمني</h2>
+      <label>الساعة <input id="time" required></label>
+      <menu>
+        <button value="save">حفظ</button>
+        <button value="add">إضافة صف بعده</button>
+        <button id="delete" type="button">حذف الصف</button>
+        <button value="" formnovalidate>إلغاء</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <dialog id="gate">
+    <form method="dialog">
+      <h2>أين تُحفظ بيانات الجدول؟</h2>
+      <p id="gateText"></p>
+      <menu><button id="resume" type="button">متابعة بالمجلد السابق</button><button id="pick" type="button">اختيار مجلد</button></menu>
+    </form>
+  </dialog>
+
+  <script src="data.js"></script>
+  <script src="api.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
